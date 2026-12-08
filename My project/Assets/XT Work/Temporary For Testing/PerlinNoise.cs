@@ -11,14 +11,9 @@ public class PerlinNoise : MonoBehaviour
     public Vector2 offset = new Vector2(0, 0);
     // Start is called once before the first execution of Update after the MonoBehaviour is created
 
-    void Update()
-    {
-        Renderer rend = GetComponent<Renderer>();
-        rend.material.mainTexture = GenerateTexture();
-    }
 
     // Update is called once per frame
-    Texture2D GenerateTexture()
+    Texture2D GenerateNoise(int width, int height, float scale, Vector2 offset)
     {
         Texture2D texture = new Texture2D(width, height);
         int x, y;
@@ -37,7 +32,7 @@ public class PerlinNoise : MonoBehaviour
 
     }
 
-    Color CalcColor(int x, int y)
+    private Color CalcColor(int x, int y)
     {
         float xCoord = (float)x / width * scale + offset.x;
         float yCoord = (float)y / height * scale + offset.y;

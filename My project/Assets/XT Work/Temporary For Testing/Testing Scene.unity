@@ -151,9 +151,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f8288cb3c116024468c7a27e9dfa17ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tile
-  radius: 1
-  height: 1
-  point: {fileID: 0}
 --- !u!65 &599717092
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -441,7 +438,7 @@ Light:
   m_Enabled: 1
   serializedVersion: 13
   m_Type: 1
-  m_Color: {r: 0, g: 0, b: 0, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Intensity: 1
   m_Range: 10
   m_SpotAngle: 30
@@ -540,10 +537,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e7da927daa698142ba91f3580b3ee12, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Manager
-  tile: {fileID: 4970079353413454190, guid: a3cd822e6dcd1224c9f4df8e0bdca9b1, type: 3}
-  tile_mat: {fileID: 2100000, guid: 5608d80dcce1c8248ab45242d64fea54, type: 2}
-  gridSize: 5
-  segments: 5
+  tile_prefab: {fileID: 4970079353413454190, guid: a3cd822e6dcd1224c9f4df8e0bdca9b1, type: 3}
+  tile_material_prefab: {fileID: 2100000, guid: 5608d80dcce1c8248ab45242d64fea54, type: 2}
+  gridSize: 10
+  offset: {x: 0, y: 0}
+  variation: 8
+  heightOffset: 6
 --- !u!4 &1685828148
 Transform:
   m_ObjectHideFlags: 0
