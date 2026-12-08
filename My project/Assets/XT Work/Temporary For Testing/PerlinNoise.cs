@@ -5,8 +5,13 @@ public class PerlinNoise : MonoBehaviour
 {
     public int height = 256;
     public int width = 256;
+
+    public float scale = 20f;
+
+    public Vector2 offset = new Vector2(0, 0);
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+
+    void Update()
     {
         Renderer rend = GetComponent<Renderer>();
         rend.material.mainTexture = GenerateTexture();
@@ -20,7 +25,7 @@ public class PerlinNoise : MonoBehaviour
         Color color;
         for (x = 0; x < width; x++)
         {
-            for(y = 0; x < height; y++)
+            for(y = 0; y < height; y++)
             {
                 color = CalcColor(x, y);
                 texture.SetPixel(x, y, color);
@@ -34,9 +39,9 @@ public class PerlinNoise : MonoBehaviour
 
     Color CalcColor(int x, int y)
     {
-        float xCoord = x / width;
-        float yCoord = y / height;
-        float sample = Mathf.PerlinNoise(x, y);
+        float xCoord = (float)x / width * scale + offset.x;
+        float yCoord = (float)y / height * scale + offset.y;
+        float sample = Mathf.PerlinNoise(xCoord, yCoord);
         return new Color(sample, sample, sample);
     }
 }
